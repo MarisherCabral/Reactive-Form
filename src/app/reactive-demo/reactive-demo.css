@@ -1,0 +1,58 @@
+/* Card styling */
+.card {
+  border-radius: 15px;
+  border: none;
+  box-shadow: 0 4px 12px rgba(34, 139, 34, 0.2); /* green shadow */
+}
+
+/* Header */
+.card-header {
+  background: linear-gradient(90deg, #2e7d32, #66bb6a); /* dark green to light green */
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Labels */
+label {
+  font-weight: 600;
+  color: #2e7d32;
+}
+
+/* Input fields */
+input.form-control, select.form-select, textarea.form-control {
+  border-radius: 8px;
+  border: 1px solid #a5d6a7; /* soft green */
+  padding: 0.5rem;
+}
+
+input.form-control:focus, select.form-select:focus {
+  border-color: #1b5e20; /* darker green */
+  box-shadow: 0 0 0 0.2rem rgba(27, 94, 32, 0.25);
+}
+
+/* Buttons */
+button.btn-primary {
+  background-color: #2e7d32;
+  border: none;
+  font-weight: 600;
+  color: #fff;
+}
+
+button.btn-primary:hover {
+  background-color: #388e3c;
+}
+
+/* Small validation text */
+small.text-danger {
+  color: #d32f2f;
+}
+
+/* Responsive tweaks for larger screens */
+@media (min-width: 768px) {
+  .container form .mb-3 {
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
