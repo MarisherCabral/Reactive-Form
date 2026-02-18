@@ -1,0 +1,111 @@
+<div class="container mt-4">
+  <div class="card shadow">
+    <div class="card-header bg-success text-white">
+      <h3 class="mb-0">Student Enrollment (Reactive Form)</h3>
+    </div>
+
+    <div class="card-body">
+
+      <form [formGroup]="enrollmentForm" (ngSubmit)="onSubmit()">
+
+        <!-- First Name -->
+        <div class="mb-3">
+          <label>First Name *</label>
+          <input type="text" class="form-control"
+                 formControlName="firstName">
+
+          <small class="text-danger"
+            *ngIf="enrollmentForm.get('firstName')?.touched &&
+                   enrollmentForm.get('firstName')?.invalid">
+            First name is required (min 2 characters)
+          </small>
+        </div>
+
+        <!-- Last Name -->
+        <div class="mb-3">
+          <label>Last Name *</label>
+          <input type="text" class="form-control"
+                 formControlName="lastName">
+        </div>
+
+        <!-- Gender -->
+        <div class="mb-3">
+          <label>Gender *</label><br>
+          <input type="radio" value="Male"
+                 formControlName="gender"> Male
+          <input type="radio" value="Female"
+                 formControlName="gender"
+                 class="ms-3"> Female
+        </div>
+
+        <!-- Email -->
+        <div class="mb-3">
+          <label>Email *</label>
+          <input type="email" class="form-control"
+                 formControlName="email">
+
+          <small class="text-danger"
+            *ngIf="enrollmentForm.get('email')?.touched &&
+                   enrollmentForm.get('email')?.invalid">
+            Enter a valid email
+          </small>
+        </div>
+
+        <!-- Student ID -->
+        <div class="mb-3">
+          <label>Student ID *</label>
+          <input type="text" class="form-control"
+                 formControlName="studentId">
+        </div>
+
+        <!-- Course -->
+        <div class="mb-3">
+          <label>Course *</label>
+          <select class="form-select"
+                  formControlName="course">
+            <option value="">Select Course</option>
+            <option>BSIT</option>
+            <option>BSCS</option>
+            <option>BSA</option>
+          </select>
+        </div>
+
+        <!-- Username -->
+        <div class="mb-3">
+          <label>Username *</label>
+          <input type="text" class="form-control"
+                 formControlName="username">
+        </div>
+
+        <!-- Password -->
+        <div class="mb-3">
+          <label>Password *</label>
+          <input type="password" class="form-control"
+                 formControlName="password">
+
+          <small class="text-danger"
+            *ngIf="enrollmentForm.get('password')?.touched &&
+                   enrollmentForm.get('password')?.invalid">
+            Minimum 8 characters
+          </small>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="mb-3">
+          <label>Confirm Password *</label>
+          <input type="password" class="form-control"
+                 formControlName="confirmPassword">
+        </div>
+
+        <!-- Submit -->
+        <button class="btn btn-success w-100"
+                type="submit"
+                [disabled]="enrollmentForm.invalid">
+          Enroll (Reactive)
+        </button>
+
+      </form>
+
+    </div>
+  </div>
+</div>
